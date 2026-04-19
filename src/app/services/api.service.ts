@@ -21,4 +21,8 @@ export class ApiService {
   register(userData: any) {
     return this.http.post(`${this.baseUrl}/register/`, userData);
 }
+
+  verifyCode(data: { email: string, code: string }) {
+  return this.http.post<any>('http://127.0.0.1:8000/api/verify-email/', data);
+}
 }

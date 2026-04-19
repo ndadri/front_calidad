@@ -6,16 +6,25 @@
       <span class="logo-games">GAMES</span>
     </div>
     <ul class="nav-links">
-      <li><a href="#juegos">JUEGOS</a></li>
-      <li><a href="#noticias">NOTICIAS</a></li>
-      <li><a href="#esports">ESPORTS</a></li>
-      <li><a href="#nosotros">NOSOTROS</a></li>
-      <li><a href="#careers">CAREERS</a></li>
+      <li><a (click)="scrollToGames()" style="cursor: pointer;">JUEGOS</a></li>
+      <li><a (click)="scrollToNews()" style="cursor: pointer;">NOTICIAS</a></li>
     </ul>
   </div>
+
   <div class="nav-right">
     <button class="nav-btn lang-btn">ES</button>
-    <button class="nav-btn login-btn" (click)="openLogin()">INICIAR SESION</button>
+
+    <ng-container *ngIf="isLoggedIn; else loginBtn">
+      <div class="user-info-nav">
+        <span class="summoner-label">INVOCADOR:</span>
+        <span class="summoner-name">{{ username | uppercase }}</span>
+        <button class="logout-icon" (click)="logout()">✕</button>
+      </div>
+    </ng-container>
+
+    <ng-template #loginBtn>
+      <button class="nav-btn login-btn" (click)="openLogin()">INICIAR SESION</button>
+    </ng-template>
   </div>
 </nav>
 
@@ -24,14 +33,8 @@
   <div class="hero-bg">
     <div class="hero-overlay"></div>
     <div class="hero-particles">
-      <span
-        *ngFor="let p of particles"
-        class="particle"
-        [style.left.%]="p.x"
-        [style.top.%]="p.y"
-        [style.width.px]="p.size"
-        [style.height.px]="p.size"
-        [style.animation-delay]="p.delay + 's'">
+      <span *ngFor="let p of particles" class="particle" [style.left.%]="p.x" [style.top.%]="p.y"
+        [style.width.px]="p.size" [style.height.px]="p.size" [style.animation-delay]="p.delay + 's'">
       </span>
     </div>
   </div>
@@ -59,31 +62,27 @@
   <div class="section-header">
     <div class="section-label">ULTIMAS</div>
     <h2 class="section-title">ACTUALIDAD</h2>
-    <a href="#" class="see-all">VER TODO</a>
+    <a href="https://www.riotgames.com/es/noticias" target="_blank" class="see-all">VER TODO</a>
   </div>
 
   <div class="news-grid">
-    <div class="news-featured" (mouseenter)="hoveredNews = 0" (mouseleave)="hoveredNews = -1">
+    <div class="news-featured">
       <div class="news-img-wrap">
-        <div class="news-img featured-img"></div>
+        <img src="https://assets.games.gg/tft_set_16_patch_166_guide_key_changes_mistakes_to_avoid_hero_627a4ba8a3.webp" class="featured-static-img">
         <div class="news-gradient"></div>
       </div>
       <div class="news-content">
         <span class="news-tag">NOTICIAS</span>
-        <h3>Alabadas sean las deidades - Deidades Siderales</h3>
-        <p>El nuevo set de TFT llega con mecanicas revolucionarias y campeones epicos. Descubre todo sobre la nueva temporada.</p>
-        <a href="#" class="news-link">LEER MAS</a>
+        <h3>REMIX RUMBLE - YA DISPONIBLE</h3>
+        <p>Domina el escenario con las nuevas estrategias de TFT.</p>
+        <a href="https://teamfighttactics.leagueoflegends.com" target="_blank" class="news-link">VER SET</a>
       </div>
     </div>
 
     <div class="news-side">
-      <div
-        class="news-card"
-        *ngFor="let news of sideNews; let i = index"
-        [class.active]="hoveredNews === i + 1"
-        (mouseenter)="hoveredNews = i + 1"
-        (mouseleave)="hoveredNews = -1">
-        <div class="news-card-img" [ngClass]="getNewsImgClass(i)"></div>
+      <div class="news-card" *ngFor="let news of sideNews; let i = index" [class.active]="hoveredNews === i + 1"
+        (mouseenter)="hoveredNews = i + 1" (mouseleave)="hoveredNews = -1">
+        <div class="news-card-img" [style.background-image]="'url(' + news.imageUrl + ')'"></div>
         <div class="news-card-content">
           <span class="news-tag">NOTICIAS</span>
           <h4>{{ news.title }}</h4>
@@ -107,12 +106,9 @@
     </button>
 
     <div class="games-carousel">
-      <div
-        class="game-card"
-        *ngFor="let game of games; let i = index"
-        [class.active]="activeGame === i"
+      <div class="game-card" *ngFor="let game of games; let i = index" [class.active]="activeGame === i"
         (click)="setActiveGame(i)">
-        <div class="game-card-bg" [style.background]="game.gradient">
+        <div class="game-card-bg" [style.background-image]="'url(' + game.imageUrl + ')'">
           <div class="game-card-overlay"></div>
           <div class="game-logo-text">{{ game.shortName }}</div>
         </div>
@@ -131,15 +127,6 @@
       &rarr;
     </button>
   </div>
-
-  <div class="carousel-dots">
-    <button
-      *ngFor="let game of games; let i = index"
-      class="dot"
-      [class.active]="activeGame === i"
-      (click)="setActiveGame(i)">
-    </button>
-  </div>
 </section>
 
 <!-- ESPORTS SECTION -->
@@ -148,7 +135,8 @@
   <div class="esports-content">
     <div class="section-label">COMPETITIVO</div>
     <h2 class="section-title">ESPORTS</h2>
-    <p class="esports-desc">Riot Games ha construido algunos de los ecosistemas de esports mas grandes del mundo. Desde el Campeonato Mundial de LoL hasta el Masters de VALORANT.</p>
+    <p class="esports-desc">Riot Games ha construido algunos de los ecosistemas de esports mas grandes del mundo. Desde
+      el Campeonato Mundial de LoL hasta el Masters de VALORANT.</p>
     <div class="esports-stats">
       <div class="stat" *ngFor="let s of esportsStats">
         <div class="stat-number">{{ s.number }}</div>
@@ -174,8 +162,10 @@
     <div class="about-text">
       <div class="section-label">QUIENES SOMOS</div>
       <h2 class="section-title">CREAMOS JUEGOS PARA <span class="accent">JUGADORES</span></h2>
-      <p>Riot Games fue fundada en 2006 por dos jugadores apasionados que querian mejorar el estado de los juegos de PC.</p>
-      <p>Hoy, con mas de 5,000 Rioters en todo el mundo, seguimos enfocados en crear las experiencias de juego mas desafiantes del mundo.</p>
+      <p>Riot Games fue fundada en 2006 por dos jugadores apasionados que querian mejorar el estado de los juegos de PC.
+      </p>
+      <p>Hoy, con mas de 5,000 Rioters en todo el mundo, seguimos enfocados en crear las experiencias de juego mas
+        desafiantes del mundo.</p>
       <div class="about-links">
         <a href="#" class="about-link">SOBRE RIOT</a>
         <a href="#" class="about-link">CAREERS</a>

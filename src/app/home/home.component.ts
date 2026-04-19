@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
@@ -10,6 +11,12 @@ import { Router } from '@angular/router';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy {
+ 
+  get isLoggedIn(): boolean {
+  // Retorna true si hay un token, false si no
+  return !!localStorage.getItem('token');
+}
+  username: string | null = '';
 
   isScrolled = false;
   activeGame = 0;
@@ -17,61 +24,67 @@ export class HomeComponent implements OnInit, OnDestroy {
   particles: { x: number; y: number; delay: number; size: number }[] = [];
 
   sideNews = [
-    { title: 'JAMAS LUCHES A SOLAS // Trailer de agente de Miks - VALORANT' },
-    { title: 'First Stand 2026 — El torneo mas grande del año regresa' },
-    { title: 'Actualizacion 3/2026 | Panorama del desarrollo de Riot Games' },
-  ];
+  { 
+    title: 'JAMAS LUCHES A SOLAS // Tráiler de agente de ISO - VALORANT',
+    // Usamos el ID del video de YouTube para el tráiler
+    videoId: 'mDkaHeW8O1I', 
+    // Imagen de miniatura oficial
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/05232a52467d34d31846b9a89c891391741544a4-1280x720.jpg?fp-x=0.5&fp-y=0.5&w=480&h=270&q=80&auto=format'
+  },
+  { 
+    title: 'Worlds 2024: El himno "Heavy Is The Crown" de Linkin Park',
+    videoId: '5F6fE_w44w8',
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/e7e8b6b15858004f1437a346e0333d45c8b74f32-3840x2160.jpg?fp-x=0.5&fp-y=0.5&w=480&h=270&q=80&auto=format'
+  },
+  { 
+    title: 'LoL | Temporada 2024: Cinemática "Still Here"',
+    videoId: 'ZHhReqfu66A',
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/d3f749a2a97a3c3182103f15b80b721e06716a44-1920x1080.jpg?fp-x=0.5&fp-y=0.5&w=480&h=270&q=80&auto=format'
+  },
+];
 
   games = [
-    {
-      name: 'League of Legends',
-      shortName: 'LOL',
-      desc: 'El juego de estrategia multijugador mas jugado del mundo. Compite con mas de 150 campeones.',
-      platforms: ['Windows', 'Mac'],
-      url: 'https://www.leagueoflegends.com',
-      gradient: 'linear-gradient(135deg, #0A1628 0%, #1A3A6B 50%, #C89B3C 100%)'
-    },
-    {
-      name: 'VALORANT',
-      shortName: 'VAL',
-      desc: 'El shooter tactico 5v5 con personajes unicos. Combina precision de armas con habilidades especiales.',
-      platforms: ['Windows', 'PlayStation', 'Xbox'],
-      url: 'https://playvalorant.com',
-      gradient: 'linear-gradient(135deg, #0F0F0F 0%, #FF4655 50%, #1A1A1A 100%)'
-    },
-    {
-      name: 'TFT',
-      shortName: 'TFT',
-      desc: 'Teamfight Tactics — El auto battler estrategico. Posiciona tus campeones y derrota a siete oponentes.',
-      platforms: ['Windows', 'Mac', 'Mobile'],
-      url: 'https://teamfighttactics.leagueoflegends.com',
-      gradient: 'linear-gradient(135deg, #0A0F2C 0%, #4A3FA0 50%, #9B59B6 100%)'
-    },
-    {
-      name: 'Wild Rift',
-      shortName: 'WR',
-      desc: 'La experiencia completa de LoL adaptada para moviles y consolas. Partidas rapidas y accion sin parar.',
-      platforms: ['Mobile'],
-      url: 'https://wildrift.leagueoflegends.com',
-      gradient: 'linear-gradient(135deg, #0D1B1E 0%, #1B6B5A 50%, #2ECC71 100%)'
-    },
-    {
-      name: 'Legends of Runeterra',
-      shortName: 'LOR',
-      desc: 'El juego de cartas estrategico ambientado en Runeterra. Crea mazos unicos y derrota a tus rivales.',
-      platforms: ['Windows', 'Mobile'],
-      url: 'https://playruneterra.com',
-      gradient: 'linear-gradient(135deg, #1A0A0A 0%, #8B0000 50%, #D4AF37 100%)'
-    },
-    {
-      name: '2XKO',
-      shortName: '2XKO',
-      desc: 'El nuevo juego de lucha de Riot Games basado en el universo de League of Legends. Proximamente.',
-      platforms: ['Windows', 'PlayStation', 'Xbox'],
-      url: 'https://2xko.riotgames.com',
-      gradient: 'linear-gradient(135deg, #0A0A1A 0%, #2D1B69 50%, #FF6B35 100%)'
-    }
-  ];
+  {
+    name: 'League of Legends',
+    shortName: 'LOL',
+    desc: 'El juego de estrategia multijugador más jugado del mundo. Compite con más de 150 campeones.',
+    platforms: ['Windows', 'Mac'],
+    url: 'https://www.leagueoflegends.com',
+    gradient: 'linear-gradient(135deg, #0A1628 0%, #1A3A6B 50%, #C89B3C 100%)',
+    // Arte oficial: Lux, Garen, etc.
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/4836f6880056973e461b171f1f10901e16f31e9a-2880x1800.jpg?fp-x=0.5&fp-y=0.5&w=1200&h=750&q=80&auto=format'
+  },
+  {
+    name: 'VALORANT',
+    shortName: 'VAL',
+    desc: 'El shooter táctico 5v5 con personajes únicos. Precisión y habilidades.',
+    platforms: ['Windows'],
+    url: 'https://playvalorant.com',
+    gradient: 'linear-gradient(135deg, #0F0F0F 0%, #FF4655 50%, #1A1A1A 100%)',
+    // Arte oficial: Jett, Phoenix, etc.
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/ec6d19129532849d479c3d49e6d45903c7e7502c-1920x1080.jpg?fp-x=0.5&fp-y=0.5&w=1200&h=750&q=80&auto=format'
+  },
+  {
+    name: 'Teamfight Tactics',
+    shortName: 'TFT',
+    desc: 'El auto battler estratégico. Posiciona tus campeones y sobrevive.',
+    platforms: ['Windows', 'Mac', 'Mobile'],
+    url: 'https://teamfighttactics.leagueoflegends.com',
+    gradient: 'linear-gradient(135deg, #0A0F2C 0%, #4A3FA0 50%, #9B59B6 100%)',
+    // Arte oficial con Minileyendas
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/44e45d627c526848149e9e80a06803274f881b85-3840x2160.png?fp-x=0.5&fp-y=0.5&w=1200&h=750&q=80&auto=format'
+  },
+  {
+    name: '2XKO',
+    shortName: '2XKO',
+    desc: 'El nuevo juego de lucha en el universo de LoL. Próximamente.',
+    platforms: ['Windows', 'PlayStation', 'Xbox'],
+    url: 'https://2xko.riotgames.com',
+    gradient: 'linear-gradient(135deg, #0A0A1A 0%, #2D1B69 50%, #FF6B35 100%)',
+    // Arte oficial: Ekko vs Ahri
+    imageUrl: 'https://cmsassets.rgpub.io/sanity/images/ds7s0t2z/production/e736803df0b484a0d9223df40e0f3933c06637d9-2880x1800.jpg?fp-x=0.5&fp-y=0.5&w=1200&h=750&q=80&auto=format'
+  }
+];
 
   esportsStats = [
     { number: '180M+', label: 'JUGADORES ACTIVOS' },
@@ -82,13 +95,24 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private carouselInterval: any;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private sanitizer: DomSanitizer) {}
 
-  ngOnInit(): void {
-    this.generateParticles();
-    this.startCarouselAuto();
+  getSafeVideoUrl(videoId: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`);
   }
 
+  ngOnInit(): void {
+    this.username = localStorage.getItem('username');
+    this.generateParticles();
+    this.startCarouselAuto();
+    this.username = localStorage.getItem('username');
+  }
+  // FUNCIÓN PARA SALIR
+  logout(): void {
+    localStorage.clear();
+    window.location.reload();
+  }
+  
   ngOnDestroy(): void {
     if (this.carouselInterval) {
       clearInterval(this.carouselInterval);

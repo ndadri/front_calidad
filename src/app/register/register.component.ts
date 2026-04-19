@@ -71,16 +71,39 @@ export class RegisterComponent {
   }
 
   confirmCode() {
-    this.isLoading = true;
-    // Simulamos la validación del código por ahora
-    setTimeout(() => {
-      localStorage.setItem('username', this.username);
-      localStorage.setItem('token', 'fake-riot-token'); 
-      
+  if (!this.verificationCode) {
+    this.errorMessage = 'Por favor, ingresa el código.';
+    return;
+  }
+
+  this.isLoading = true;
+  this.errorMessage = '';
+
+  console.log('Enviando verificación para:', this.email, 'con código:', this.verificationCode);
+
+  this.apiService.verifyCode({
+    email: this.email,
+    code: this.verificationCode
+  }).subscribe({
+    next: (res) => {
+      console.log('¡Verificación exitosa!', res);
       this.isLoading = false;
       
-      // Usamos href para que el Navbar recargue y lea el nombre del localStorage
+      // Guardamos los datos para el Navbar
+      localStorage.setItem('username', this.username);
+      localStorage.setItem('token', res.token || 'token_valido'); 
+      
+      // Redirección forzada al Home
       window.location.href = '/'; 
-    }, 1500);
-  }
+    },
+    error: (err) => {
+      this.isLoading = false; // ¡Esto quita el "VERIFICANDO..."!
+      console.error('Error en verificación:', err);
+      
+      // Si Django manda un error, lo mostramos
+      this.errorMessage = err.error?.message || 'Código incorrecto. Intenta de nuevo.';
+      this.cdr.detectChanges(); // Forzamos a que aparezca el mensaje rojo
+    }
+  });
+}
 }

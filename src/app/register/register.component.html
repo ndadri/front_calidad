@@ -47,6 +47,10 @@
             Enviamos un código a <strong>{{ email }}</strong>
           </p>
           
+          <p *ngIf="errorMessage" style="color: #ff4655; font-size: 12px; margin-bottom: 10px; text-align: center;">
+            {{ errorMessage }}
+          </p>
+          
           <div class="field-group">
             <label>CÓDIGO DE VERIFICACIÓN</label>
             <input type="text" [(ngModel)]="verificationCode" class="riot-input code-input" placeholder="000000" maxlength="6">
