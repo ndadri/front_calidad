@@ -1,0 +1,242 @@
+<!-- NAVBAR -->
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-left">
+    <div class="riot-logo">
+      <span class="logo-riot">RIOT</span>
+      <span class="logo-games">GAMES</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#juegos">JUEGOS</a></li>
+      <li><a href="#noticias">NOTICIAS</a></li>
+      <li><a href="#esports">ESPORTS</a></li>
+      <li><a href="#nosotros">NOSOTROS</a></li>
+      <li><a href="#careers">CAREERS</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn lang-btn">ES</button>
+    <button class="nav-btn login-btn" (click)="openLogin()">INICIAR SESION</button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles">
+      <span
+        *ngFor="let p of particles"
+        class="particle"
+        [style.left.%]="p.x"
+        [style.top.%]="p.y"
+        [style.width.px]="p.size"
+        [style.height.px]="p.size"
+        [style.animation-delay]="p.delay + 's'">
+      </span>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tagline">FORJADO PARA LOS JUGADORES</div>
+    <h1 class="hero-title">
+      <span class="title-line">JUEGOS QUE</span>
+      <span class="title-line accent">DEFINEN</span>
+      <span class="title-line">GENERACIONES</span>
+    </h1>
+    <p class="hero-subtitle">Experiencias competitivas de alta calidad creadas para jugadores de todo el mundo.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" (click)="scrollToGames()">EXPLORAR JUEGOS</button>
+      <button class="btn-secondary" (click)="scrollToNews()">VER NOTICIAS</button>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" (click)="scrollToGames()">
+    <span class="scroll-text">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NEWS SECTION -->
+<section class="news-section" id="noticias">
+  <div class="section-header">
+    <div class="section-label">ULTIMAS</div>
+    <h2 class="section-title">ACTUALIDAD</h2>
+    <a href="#" class="see-all">VER TODO</a>
+  </div>
+
+  <div class="news-grid">
+    <div class="news-featured" (mouseenter)="hoveredNews = 0" (mouseleave)="hoveredNews = -1">
+      <div class="news-img-wrap">
+        <div class="news-img featured-img"></div>
+        <div class="news-gradient"></div>
+      </div>
+      <div class="news-content">
+        <span class="news-tag">NOTICIAS</span>
+        <h3>Alabadas sean las deidades - Deidades Siderales</h3>
+        <p>El nuevo set de TFT llega con mecanicas revolucionarias y campeones epicos. Descubre todo sobre la nueva temporada.</p>
+        <a href="#" class="news-link">LEER MAS</a>
+      </div>
+    </div>
+
+    <div class="news-side">
+      <div
+        class="news-card"
+        *ngFor="let news of sideNews; let i = index"
+        [class.active]="hoveredNews === i + 1"
+        (mouseenter)="hoveredNews = i + 1"
+        (mouseleave)="hoveredNews = -1">
+        <div class="news-card-img" [ngClass]="getNewsImgClass(i)"></div>
+        <div class="news-card-content">
+          <span class="news-tag">NOTICIAS</span>
+          <h4>{{ news.title }}</h4>
+          <a href="#" class="news-link-small">LEER MAS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES SECTION -->
+<section class="games-section" id="juegos">
+  <div class="section-header">
+    <div class="section-label">PORTAFOLIO</div>
+    <h2 class="section-title">NUESTROS JUEGOS</h2>
+  </div>
+
+  <div class="games-carousel-wrapper">
+    <button class="carousel-btn" (click)="prevGame()" [disabled]="activeGame === 0">
+      &larr;
+    </button>
+
+    <div class="games-carousel">
+      <div
+        class="game-card"
+        *ngFor="let game of games; let i = index"
+        [class.active]="activeGame === i"
+        (click)="setActiveGame(i)">
+        <div class="game-card-bg" [style.background]="game.gradient">
+          <div class="game-card-overlay"></div>
+          <div class="game-logo-text">{{ game.shortName }}</div>
+        </div>
+        <div class="game-card-info">
+          <h3 class="game-name">{{ game.name }}</h3>
+          <p class="game-desc">{{ game.desc }}</p>
+          <div class="game-platforms">
+            <span *ngFor="let p of game.platforms" class="platform-badge">{{ p }}</span>
+          </div>
+          <a [href]="game.url" target="_blank" class="game-cta">JUGAR AHORA</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-btn" (click)="nextGame()" [disabled]="activeGame === games.length - 1">
+      &rarr;
+    </button>
+  </div>
+
+  <div class="carousel-dots">
+    <button
+      *ngFor="let game of games; let i = index"
+      class="dot"
+      [class.active]="activeGame === i"
+      (click)="setActiveGame(i)">
+    </button>
+  </div>
+</section>
+
+<!-- ESPORTS SECTION -->
+<section class="esports-section" id="esports">
+  <div class="esports-bg"></div>
+  <div class="esports-content">
+    <div class="section-label">COMPETITIVO</div>
+    <h2 class="section-title">ESPORTS</h2>
+    <p class="esports-desc">Riot Games ha construido algunos de los ecosistemas de esports mas grandes del mundo. Desde el Campeonato Mundial de LoL hasta el Masters de VALORANT.</p>
+    <div class="esports-stats">
+      <div class="stat" *ngFor="let s of esportsStats">
+        <div class="stat-number">{{ s.number }}</div>
+        <div class="stat-label">{{ s.label }}</div>
+      </div>
+    </div>
+    <button class="btn-primary">VER ESPORTS</button>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="nosotros">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-frame">
+        <div class="about-img-inner"></div>
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">QUIENES SOMOS</div>
+      <h2 class="section-title">CREAMOS JUEGOS PARA <span class="accent">JUGADORES</span></h2>
+      <p>Riot Games fue fundada en 2006 por dos jugadores apasionados que querian mejorar el estado de los juegos de PC.</p>
+      <p>Hoy, con mas de 5,000 Rioters en todo el mundo, seguimos enfocados en crear las experiencias de juego mas desafiantes del mundo.</p>
+      <div class="about-links">
+        <a href="#" class="about-link">SOBRE RIOT</a>
+        <a href="#" class="about-link">CAREERS</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <span class="logo-riot">RIOT</span>
+      <span class="logo-games">GAMES</span>
+    </div>
+    <div class="footer-links-grid">
+      <div class="footer-col">
+        <h4>JUEGOS</h4>
+        <ul>
+          <li><a href="https://www.leagueoflegends.com" target="_blank">League of Legends</a></li>
+          <li><a href="https://playvalorant.com" target="_blank">VALORANT</a></li>
+          <li><a href="https://teamfighttactics.leagueoflegends.com" target="_blank">TFT</a></li>
+          <li><a href="https://wildrift.leagueoflegends.com" target="_blank">Wild Rift</a></li>
+          <li><a href="https://playruneterra.com" target="_blank">Legends of Runeterra</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>COMPANIA</h4>
+        <ul>
+          <li><a href="#">Sobre Riot</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Prensa</a></li>
+          <li><a href="#">Investigacion</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SOPORTE</h4>
+        <ul>
+          <li><a href="#">Centro de Soporte</a></li>
+          <li><a href="#">Estado del servidor</a></li>
+          <li><a href="#">Politica de privacidad</a></li>
+          <li><a href="#">Terminos de servicio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SIGUENOS</h4>
+        <div class="social-links">
+          <a href="#" class="social-link">X</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">yt</a>
+          <a href="#" class="social-link">ig</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>2024 Riot Games, Inc. Todos los derechos reservados.</p>
+    <div class="footer-legal">
+      <a href="#">Privacidad</a>
+      <a href="#">Terminos</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
