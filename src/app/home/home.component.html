@@ -16,6 +16,11 @@
 
     <ng-container *ngIf="isLoggedIn; else loginBtn">
       <div class="user-info-nav">
+        <div class="cart-trigger" (click)="irALaTienda()">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </div>
+
         <span class="summoner-label">INVOCADOR:</span>
         <span class="summoner-name">{{ username | uppercase }}</span>
         <button class="logout-icon" (click)="logout()">✕</button>
@@ -31,6 +36,8 @@
 <!-- HERO SECTION -->
 <section class="hero" id="hero">
   <div class="hero-bg">
+    <img src="/lospapus.jpeg" alt="Background" class="hero-img-main">
+
     <div class="hero-overlay"></div>
     <div class="hero-particles">
       <span *ngFor="let p of particles" class="particle" [style.left.%]="p.x" [style.top.%]="p.y"
@@ -68,7 +75,8 @@
   <div class="news-grid">
     <div class="news-featured">
       <div class="news-img-wrap">
-        <img src="https://assets.games.gg/tft_set_16_patch_166_guide_key_changes_mistakes_to_avoid_hero_627a4ba8a3.webp" class="featured-static-img">
+        <img src="https://assets.games.gg/tft_set_16_patch_166_guide_key_changes_mistakes_to_avoid_hero_627a4ba8a3.webp"
+          class="featured-static-img">
         <div class="news-gradient"></div>
       </div>
       <div class="news-content">
@@ -152,7 +160,7 @@
   <div class="about-grid">
     <div class="about-visual">
       <div class="about-img-frame">
-        <div class="about-img-inner"></div>
+        <img src="/lapeor.jpeg" alt="Riot Games Office" class="about-custom-img">
         <div class="frame-corner tl"></div>
         <div class="frame-corner tr"></div>
         <div class="frame-corner bl"></div>
@@ -173,6 +181,49 @@
     </div>
   </div>
 </section>
+
+<!-- MODAL -->
+<div class="riot-modal-overlay" *ngIf="showCartModal" (click)="toggleCart()">
+  <div class="riot-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">TIENDA DE RP</h2>
+      <button class="close-modal" (click)="toggleCart()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="shop-item">
+        <div class="item-visual">
+          <img src="https://static.wikia.nocookie.net/leagueoflegends/images/1/1c/RP_icon.png" alt="RP">
+        </div>
+        <div class="item-info">
+          <h3>PAQUETE DE {{ LOTE_RP }} RP</h3>
+          <p class="unit-price">${{ PRECIO_LOTE }} USD</p>
+        </div>
+        <button class="btn-add-rp" (click)="agregarLote()">+ AÑADIR</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="total-preview">
+        <div class="preview-row">
+          <span>LOTES:</span> <span>{{ cartCount }}</span>
+        </div>
+        <div class="preview-row hextech">
+          <span>TOTAL RP:</span> <span>{{ rpTotal }}</span>
+        </div>
+        <div class="preview-row price">
+          <span>TOTAL A PAGAR:</span> <span>${{ precioTotal | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-clean" (click)="limpiarCarrito()">VACIAR</button>
+      <button class="btn-confirm" [disabled]="cartCount === 0" (click)="completarCompra()">COMPLETAR COMPRA</button>
+    </div>
+  </div>
+</div>
+
 
 <!-- FOOTER -->
 <footer class="footer">

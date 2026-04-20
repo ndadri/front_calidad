@@ -1,11 +1,16 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-
+import { ShopComponent } from './shop/shop.component';
 export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
     title: 'Riot Games - Forjado para los jugadores'
+  },
+  {
+    path: 'shop',
+    loadComponent: () => import('./shop/shop.component').then(m => m.ShopComponent),
+    title: 'Riot Games - Tienda'
   },
   {
     path: 'login',

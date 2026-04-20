@@ -1,0 +1,42 @@
+/* Estructura Principal */
+.shop-container {
+  display: grid;
+  grid-template-columns: 1fr 380px; // Esto separa la tienda del resumen
+  gap: 30px;
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Grilla de paquetes */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.item-card {
+  background: rgba(10, 20, 40, 0.5);
+  border: 1px solid #c8aa6e;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  
+  &.popular-border { border: 2px solid #f0e6d2; background: rgba(200, 170, 110, 0.1); }
+
+  img {
+    width: 80px !important; // ¡AQUÍ CONTROLAMOS EL TAMAÑO!
+    height: auto;
+    margin-bottom: 15px;
+  }
+}
+
+.summary-box {
+  position: sticky;
+  top: 100px;
+  background: #010a13;
+  border: 1px solid #c8aa6e;
+  padding: 25px;
+}
+
+/* ... (Asegúrate de incluir los colores dorados y verdes que te pasé antes) ... */

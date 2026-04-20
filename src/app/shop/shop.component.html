@@ -1,0 +1,47 @@
+<div class="shop-page">
+  <nav class="shop-nav">
+    <div class="logo" (click)="volverAlInicio()">← VOLVER AL INICIO</div>
+    <div class="shop-title">TIENDA <span class="accent">HEXTECH</span></div>
+  </nav>
+
+  <main class="shop-container">
+    <section class="selection-area">
+      <h2>MÉTODOS DE COMPRA DISPONIBLES</h2>
+      <div class="packages-grid">
+        <div class="item-card" *ngFor="let p of paquetes" [class.popular-border]="p.popular">
+          <div class="badge-popular" *ngIf="p.popular">POPULAR</div>
+          <img src="https://skycoach.gg/storage/uploads/products/league-of-legends-rp1712479237_picture_item_small.png" alt="RP Icon">
+          <div class="item-info">
+            <h3>{{ p.rp }} RP</h3>
+            <p class="price">${{ p.precio }} USD</p>
+          </div>
+          <button class="btn-buy" (click)="agregarPaquete(p.rp, p.precio)">AÑADIR AL PEDIDO</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="order-summary">
+      <div class="summary-box">
+        <h2>RESUMEN DEL PEDIDO</h2>
+        <div class="summary-line">
+          <span>PAQUETES ADQUIRIDOS:</span>
+          <span>{{ cartCount }}</span>
+        </div>
+        <div class="summary-line highlight">
+          <span>TOTAL RP A RECIBIR:</span>
+          <span>{{ rpTotal }} RP</span>
+        </div>
+        <div class="divider"></div>
+        <div class="summary-line total">
+          <span>TOTAL A PAGAR:</span>
+          <span>${{ precioTotal | number:'1.2-2' }} USD</span>
+        </div>
+        
+        <button class="btn-checkout" [disabled]="cartCount === 0" (click)="completarCompra()">
+          COMPLETAR COMPRA
+        </button>
+        <button class="btn-clear" (click)="limpiarCarrito()">VACIAR CARRITO</button>
+      </div>
+    </aside>
+  </main>
+</div>
